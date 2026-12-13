@@ -1,7 +1,7 @@
 {
   "name": "BinReid",
   "github": "https://github.com/BinReid",
-  "telegram": "",
+  "telegram": "prog_reader",
   "projects": [
     {
       "slug": "kosmos-rus",
@@ -12,7 +12,9 @@
         "Flask",
         "SQLAlchemy",
         "GigaChat"
-      ]
+      ],
+      "image": "img/projects/kosmos-rus.svg",
+      "image_kind": "illustration"
     },
     {
       "slug": "squid-game",
@@ -21,16 +23,23 @@
       "tags": [
         "Python",
         "Pygame"
-      ]
+      ],
+      "image": "img/projects/squid-game.svg",
+      "image_kind": "illustration"
     },
     {
       "slug": "iskra",
       "name": "Iskra",
       "url": "https://github.com/Waldemar-Foma/iskra",
       "tags": [
-        "AI",
-        "LLM"
-      ]
+        "Python",
+        "Flask",
+        "SQLite",
+        "GigaChat",
+        "Telegram"
+      ],
+      "image": "img/projects/iskra.svg",
+      "image_kind": "illustration"
     }
   ],
   "stack": [

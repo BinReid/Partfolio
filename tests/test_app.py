@@ -44,8 +44,8 @@ class PortfolioTests(unittest.TestCase):
         client=self.make_client(True)
         root=ET.fromstring(client.get('/sitemap.xml').data)
         urls=[node.text for node in root.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-        self.assertEqual(len(urls),14)
-        self.assertEqual(len(set(urls)),14)
+        self.assertEqual(len(urls),26)
+        self.assertEqual(len(set(urls)),26)
         self.assertIn('Sitemap: https://portfolio.example/sitemap.xml',client.get('/robots.txt').get_data(as_text=True))
         titles=set()
         for address in urls:
@@ -73,6 +73,20 @@ class PortfolioTests(unittest.TestCase):
             r=client.get(path); self.assertEqual(r.status_code,404); self.assertEqual(r.headers['X-Robots-Tag'],'noindex')
             self.assertNotIn('rel="canonical"',r.get_data(as_text=True))
         self.assertEqual(client.get('/healthz').json,{'status':'ok'})
+
+    def test_project_images_and_sticky_header(self):
+        client=self.make_client()
+        css=client.get('/static/css/style.css').get_data(as_text=True)
+        self.assertIn('position:sticky',css)
+        for slug in ('kosmos-rus','squid-game','iskra'):
+            path=f'/static/img/projects/{slug}.svg'
+            self.assertEqual(client.get(path).status_code,200)
+            for lang in ('ru','en'):
+                self.assertIn(path,client.get(f'/{lang}/projects/{slug}/').get_data(as_text=True))
+        with patch.dict(os.environ,{},clear=True):
+            text=create_app().test_client().get('/ru/').get_data(as_text=True)
+            self.assertIn('https://t.me/prog_reader',text)
+            self.assertIn('@prog_reader',text)
 
     def test_contact_and_invalid_origin(self):
         with patch.dict(os.environ,{'PORTFOLIO_TELEGRAM':'example_handle'}):

@@ -4,7 +4,7 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     environment:
-      PORTFOLIO_TELEGRAM: ${PORTFOLIO_TELEGRAM:-}
+      PORTFOLIO_TELEGRAM: ${PORTFOLIO_TELEGRAM-prog_reader}
       PORTFOLIO_SITE_URL: ${PORTFOLIO_SITE_URL:-}
       PORTFOLIO_INDEX: ${PORTFOLIO_INDEX:-0}
     restart: unless-stopped

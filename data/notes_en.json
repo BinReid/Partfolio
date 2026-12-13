@@ -102,5 +102,213 @@
         "url": "https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/"
       }
     ]
+  },
+  {
+    "slug": "mini-app-auth",
+    "category": "Telegram",
+    "title": "How to validate Telegram Mini App authentication",
+    "summary": "Telegram supplies launch data, but it cannot be trusted without validation.",
+    "sections": [
+      {
+        "heading": "Trust boundary",
+        "paragraphs": [
+          "The UI can send initData to the backend. The server verifies its signature using Telegram’s documented algorithm and the bot secret. initDataUnsafe is suitable for display, not authorization decisions."
+        ]
+      },
+      {
+        "heading": "What to store",
+        "paragraphs": [
+          "After successful verification, associate the Telegram ID with an internal user record. Check auth_date for freshness; permissions and prices are decided on the server. Never put the bot token in JavaScript."
+        ]
+      },
+      {
+        "heading": "Testing",
+        "paragraphs": [
+          "Test modified user data, stale requests and access without launch data. Each must be rejected without revealing secrets."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Telegram Mini Apps",
+        "url": "https://core.telegram.org/bots/webapps"
+      }
+    ]
+  },
+  {
+    "slug": "docker-compose-web",
+    "category": "DevOps",
+    "title": "Docker Compose for a small web application",
+    "summary": "How to organize the container, configuration and persistent data without unnecessary infrastructure.",
+    "sections": [
+      {
+        "heading": "Container and configuration",
+        "paragraphs": [
+          "Use the Dockerfile to define the base image and dependencies; Compose describes how the service runs. Keep .env out of Git and supply sensitive values separately."
+        ]
+      },
+      {
+        "heading": "Data and ports",
+        "paragraphs": [
+          "Put SQLite files or uploads in a persistent volume if they must survive container replacement. If Nginx is in front, bind the application port to host localhost."
+        ]
+      },
+      {
+        "heading": "Post-build checks",
+        "paragraphs": [
+          "After docker compose up -d --build, check service status, logs and the HTTP response. Recreate the container and verify that persistent data survives. Keep backups separately from the volume."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Docker Compose",
+        "url": "https://docs.docker.com/compose/"
+      },
+      {
+        "title": "Docker volumes",
+        "url": "https://docs.docker.com/engine/storage/volumes/"
+      }
+    ]
+  },
+  {
+    "slug": "python-data-collection",
+    "category": "Python",
+    "title": "How to organize website data collection with Python",
+    "summary": "When to use an API, how to limit requests and store results.",
+    "sections": [
+      {
+        "heading": "Data source",
+        "paragraphs": [
+          "Start with an official API or export: a stable schema is generally easier than HTML. If no API is available, check the terms, permission and robots.txt. Do not bypass authentication or access restrictions."
+        ]
+      },
+      {
+        "heading": "Handling failures",
+        "paragraphs": [
+          "Set timeouts, limit request rates and respect 429 and Retry-After. Store the retrieval date and source URL, and handle missing fields separately."
+        ]
+      },
+      {
+        "heading": "Output",
+        "paragraphs": [
+          "For a small dataset, CSV with clear column names is enough. Test repeat runs so records do not accumulate duplicates. Avoid collecting personal data without necessity and an appropriate basis."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Requests documentation",
+        "url": "https://requests.readthedocs.io/en/latest/"
+      },
+      {
+        "title": "Python CSV",
+        "url": "https://docs.python.org/3/library/csv.html"
+      }
+    ]
+  },
+  {
+    "slug": "small-business-website",
+    "category": "Web",
+    "title": "Catalog or online store: what do you need first?",
+    "summary": "A minimal feature set for a product website and customer requests.",
+    "sections": [
+      {
+        "heading": "Start with the workflow",
+        "paragraphs": [
+          "A catalog displays products, specifications and contact details. A store additionally manages orders, stock, shipping and sometimes payments. If requests are handled manually, a catalog may be enough."
+        ]
+      },
+      {
+        "heading": "What to agree on",
+        "paragraphs": [
+          "Decide who updates products, how prices appear, where requests go and what customers see after submitting. If payments are required, use an appropriate payment provider rather than storing card data yourself."
+        ]
+      },
+      {
+        "heading": "Acceptance tests",
+        "paragraphs": [
+          "Test on a phone, with an empty catalog, an unavailable product and a failed request. Define acceptance criteria before development: for example, a customer can find a product and submit a request with the required data."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "MDN web forms",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms"
+      }
+    ]
+  },
+  {
+    "slug": "nginx-flask-https",
+    "category": "DevOps",
+    "title": "Why use Nginx and HTTPS with Flask?",
+    "summary": "What a reverse proxy does and what to check after deployment.",
+    "sections": [
+      {
+        "heading": "Component roles",
+        "paragraphs": [
+          "For a public website, use a production WSGI server rather than Flask’s development server. Nginx accepts HTTP requests and proxies them to the app; it can terminate TLS and serve static files."
+        ]
+      },
+      {
+        "heading": "Trusting headers",
+        "paragraphs": [
+          "The application should trust forwarded headers only from a controlled proxy and with the correct proxy count. Avoid exposing the internal application port publicly without a reason."
+        ]
+      },
+      {
+        "heading": "What to test",
+        "paragraphs": [
+          "Check the certificate, HTTP-to-HTTPS redirection, URL generation, request size limits and server error behavior. Configure certificate renewal and uptime monitoring."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Flask deployment",
+        "url": "https://flask.palletsprojects.com/en/stable/deploying/"
+      },
+      {
+        "title": "Nginx reverse proxy",
+        "url": "https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/"
+      }
+    ]
+  },
+  {
+    "slug": "ai-agent-simulator",
+    "category": "AI / Python",
+    "title": "How a simple AI agent simulator works",
+    "summary": "Agent state, simulation loops and message generation are separate parts of the system.",
+    "sections": [
+      {
+        "heading": "Agent state",
+        "paragraphs": [
+          "An agent can store an ID, mood, energy and event history. At every simulation step, rules update the state. A language model generates text but does not need to perform every calculation."
+        ]
+      },
+      {
+        "heading": "Emulation and API",
+        "paragraphs": [
+          "A predefined-response mode helps test the loop without paid calls. When connecting an LLM, implement limits, timeouts and error handling. Model output should not automatically change user permissions."
+        ]
+      },
+      {
+        "heading": "Visualization",
+        "paragraphs": [
+          "Show events in a log and relationships in a graph. Iskra documents an example of this architecture; it is an experiment, not evidence of model consciousness or autonomy."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Iskra repository",
+        "url": "https://github.com/Waldemar-Foma/iskra"
+      },
+      {
+        "title": "Python threading",
+        "url": "https://docs.python.org/3/library/threading.html"
+      }
+    ]
   }
 ]

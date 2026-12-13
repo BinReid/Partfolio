@@ -28,43 +28,67 @@
     "features": "Project features",
     "role": "My contribution",
     "stack": "Technologies",
-    "illustration": "Concept illustration · not a project screenshot",
+    "illustration": "Project illustration · not a screenshot",
     "overview": "About the project",
-    "status": "See the repository for source code. Current live availability has not been verified."
+    "status": "Based on README and accessible source files. Live execution has not been verified.",
+    "architecture": "Architecture",
+    "code_refs": "Source files",
+    "screenshot": "Project screenshot"
   },
   "projects": {
     "kosmos-rus": {
       "type": "Team project / Web",
-      "description": "An educational space exploration portal with news, quizzes and AI integration.",
-      "overview": "Kosmos.Rus brings together educational content, interactive quizzes and gamification. It integrates GigaChat for summarizing news articles.",
+      "description": "An educational space portal with news, quizzes, user profiles and career resources.",
+      "overview": "The Flask backend uses SQLAlchemy models linking users, quiz results, achievements and read news. An application factory registers routes and CSRF protection. GigaChat is integrated for news summarization.",
       "role": "I developed the backend and deployed the website, including its AI integration. The interface was built by another developer. I used AI assistance while editing the code myself and understanding how it worked.",
       "features": [
-        "News section and AI-powered text summarization",
-        "Quizzes, progress tracking and achievements",
-        "User dashboard and admin panel"
+        "News feed and GigaChat text summarization",
+        "Quizzes, points, levels, achievements and visit streaks",
+        "User profiles, career resources and content management"
       ],
-      "seo_title": "educational Flask web portal"
+      "seo_title": "educational Flask web portal",
+      "architecture": "Architecture: Flask → SQLAlchemy / SQLite, with a separate GigaChat integration.",
+      "code_refs": [
+        "https://github.com/BinReid/kosmos.rus/blob/main/models.py",
+        "https://github.com/BinReid/kosmos.rus/blob/main/runhelper.py"
+      ],
+      "image_alt": "Technical illustration of kosmos-rus"
     },
     "squid-game": {
       "type": "Game project / Desktop",
-      "description": "A small Pygame title with several mini-games inspired by the Squid Game series.",
-      "overview": "A small Python desktop game inspired by the series, combining several mini-games.",
+      "description": "A Python / Pygame desktop game with several challenges inspired by the series.",
+      "overview": "The entry point creates a Game object from a separate module and starts the game loop with error logging. The documentation describes a menu, asset loading and saved sessions.",
       "role": "A project from my GitHub collection. My exact individual contribution is still to be clarified.",
       "features": [
-        "Several mini-games inspired by the series",
-        "Pygame interface"
+        "Several mini-games, including glass bridge and rock-paper-scissors",
+        "Menus, difficulty settings, music and sound controls",
+        "Asset loading, saved sessions and action statistics",
+        "The README describes a camera-based movement detection mode"
       ],
-      "seo_title": "Pygame mini-games"
+      "seo_title": "Pygame mini-games",
+      "architecture": "Architecture: main.py → module.game.Game → game modules and assets.",
+      "code_refs": [
+        "https://github.com/Waldemar-Foma/squid_game/blob/main/main.py"
+      ],
+      "image_alt": "Technical illustration of squid-game"
     },
     "iskra": {
       "type": "Experiment / AI",
-      "description": "A digital world simulator in which AI agents interact with one another.",
-      "overview": "An experiment in AI agent interaction, focused on observing conversations between models.",
+      "description": "A digital world simulator where AI agents communicate and change their state.",
+      "overview": "The Flask and SQLite application models agents with energy, mood and memory. According to its README, a background simulation updates their state, and GigaChat generates dialogues with a fallback simulation when no key is provided. A Telegram bot complements the web interface.",
       "role": "A project from my GitHub collection. My exact individual contribution is still to be clarified.",
       "features": [
-        "Simulation of conversations between AI agents"
+        "Background agent simulation, dialogues and event history",
+        "Relationship graph, world map and history views",
+        "Registration, profiles and Telegram bot",
+        "Demo subscriptions, not verified real payments"
       ],
-      "seo_title": "AI agent conversation simulation"
+      "seo_title": "AI agent conversation simulation",
+      "architecture": "Architecture as documented: Flask + SQLite → simulation → GigaChat or emulation; web UI and Telegram bot.",
+      "code_refs": [
+        "https://github.com/Waldemar-Foma/iskra/blob/main/iskra/app.py"
+      ],
+      "image_alt": "Technical illustration of iskra"
     }
   },
   "services": {
@@ -118,7 +142,7 @@
   "contact": {
     "index": "04 / CONTACT",
     "title": "Contact",
-    "text": "You can find my code and repositories on GitHub.",
+    "text": "Message me on Telegram to discuss a task. Project source code is available on GitHub.",
     "github": "GitHub profile",
     "telegram": "Message on Telegram",
     "note": "A direct contact link has not been added yet."
@@ -133,8 +157,9 @@
   "language_label": "Site language",
   "notes": {
     "title": "Technical notes",
-    "seo_title": "Technical notes on Telegram and Flask | BinReid",
-    "description": "Short reference guides on Telegram bots, Mini Apps and deploying Flask applications.",
-    "sources": "Documentation"
+    "seo_title": "Technical notes on Python, Telegram and DevOps | BinReid",
+    "description": "Practical notes on Python, Telegram, web development and deployment.",
+    "sources": "Documentation",
+    "review": "Reference note, not a report of completed client work."
   }
 }

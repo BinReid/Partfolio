@@ -70,7 +70,7 @@ def create_app():
         schema = None
         if canonical and indexable:
             person_id = absolute(url_for('home', lang='ru')) + '#binreid'
-            person = {'@type': 'Person', '@id': person_id, 'name': 'BinReid', 'url': absolute(url_for('home', lang='ru')), 'sameAs': [site['github']]}
+            person = {'@type': 'Person', '@id': person_id, 'name': 'BinReid', 'url': absolute(url_for('home', lang='ru')), 'sameAs': [site['github']] + ([telegram] if telegram else [])}
             website = {'@type': 'WebSite', '@id': origin + '/#website', 'url': absolute(url_for('home', lang='ru')), 'name': 'BinReid', 'inLanguage': list(LANGUAGES)}
             page = {'@type': 'ProfilePage' if endpoint == 'home' else 'CollectionPage' if endpoint == 'notes_index' else 'WebPage', '@id': canonical + '#page', 'url': canonical, 'name': title, 'description': description, 'inLanguage': lang, 'isPartOf': {'@id': website['@id']}}
             graph = [person, website, page]
@@ -81,6 +81,8 @@ def create_app():
                 work = {'@type': 'Article' if article else 'CreativeWork', '@id': canonical + '#work', 'name': article['title'] if article else project['name'], 'description': description, 'inLanguage': lang, 'url': canonical, 'mainEntityOfPage': {'@id': page['@id']}}
                 if project:
                     work['sameAs'] = project['url']
+                    if project.get('image'):
+                        work['image'] = absolute(url_for('static', filename=project['image']))
                     if project['slug'] == 'kosmos-rus':
                         work['contributor'] = {'@id': person_id}
                 page['mainEntity'] = {'@id': work['@id']}
@@ -92,7 +94,7 @@ def create_app():
                 crumbs.append({'@type': 'ListItem', 'position': len(crumbs)+1, 'name': project['name'] if project else article['title'] if article else t['notes']['title'], 'item': canonical})
                 graph.append({'@type': 'BreadcrumbList', 'itemListElement': crumbs})
             schema = {'@context': 'https://schema.org', '@graph': graph}
-        return dict(lang=lang, other=other, t=t, site=site, projects=projects, articles=articles, project=project, article=article, telegram=telegram, language_url=paths[other], title=title, description=description, canonical=canonical, alternates=alternates, indexable=indexable and not notfound, schema=schema, social_image=image, page_kind=endpoint)
+        return dict(lang=lang, other=other, t=t, site=site, projects=projects, articles=articles, project=project, article=article, telegram=telegram, telegram_handle=handle, language_url=paths[other], title=title, description=description, canonical=canonical, alternates=alternates, indexable=indexable and not notfound, schema=schema, social_image=image, page_kind=endpoint)
 
     @app.get('/')
     def index():
