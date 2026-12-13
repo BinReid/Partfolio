@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% from 'icons.html' import icon %}
+{% block content %}
+<article class="container reading detail"><a class="small-link" href="{{ url_for('home', lang=lang) }}#projects">← {{ t.work.back }}</a><header class="reading-head"><p class="kicker">{{ project.type }}</p><h1>{{ project.name }}</h1><p class="lead">{{ project.description }}</p><div class="tags">{{ project.tags|join(' / ') }}</div><div class="actions"><a class="button secondary" href="{{ project.url }}">{{ icon('github') }} {{ t.work.source }} ↗</a></div></header><div class="prose"><h2>{{ t.work.overview }}</h2><p>{{ project.overview }}</p><h2>{{ t.work.role }}</h2><p>{{ project.role }}</p><h2>{{ t.work.features }}</h2><ul>{% for feature in project.features %}<li>{{ feature }}</li>{% endfor %}</ul><p class="muted source-note">{{ t.work.status }}</p></div><div class="related"><a class="text-link" href="{{ url_for('home', lang=lang) }}#contact">{{ t.nav.contact }} {{ icon('arrow') }}</a></div></article>
+{% endblock %}

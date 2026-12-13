@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="container reading detail"><a class="small-link" href="{{ url_for('home', lang=lang) }}">← {{ t.notfound.home }}</a><header class="reading-head"><h1>{{ t.notes.title }}</h1><p class="lead">{{ t.notes.description }}</p></header><div class="note-list">{% for a in articles %}<article><p class="kicker">{{ a.category }}</p><h2><a href="{{ url_for('article_detail', lang=lang, slug=a.slug) }}">{{ a.title }} ↗</a></h2><p class="muted">{{ a.summary }}</p></article>{% endfor %}</div></section>
+{% endblock %}

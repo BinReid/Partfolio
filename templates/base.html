@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111112">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="robots" content="{{ 'index,follow,max-image-preview:large' if indexable else 'noindex,follow' }}">
+  {% if canonical %}
+  <link rel="canonical" href="{{ canonical }}">
+  {% for language, address in alternates.items() %}<link rel="alternate" hreflang="{{ language }}" href="{{ address }}">{% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ alternates.ru }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ social_image }}">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BinReid — Python / Web / Telegram">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ social_image }}">
+  {% endif %}
+  <meta property="og:site_name" content="BinReid">
+  <meta property="og:type" content="{{ 'article' if article else 'website' }}">
+  <meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ description }}">
+  <meta property="og:locale" content="{{ 'ru_RU' if lang == 'ru' else 'en_US' }}">
+  <meta property="og:locale:alternate" content="{{ 'en_US' if lang == 'ru' else 'ru_RU' }}">
+  <meta name="twitter:title" content="{{ title }}"><meta name="twitter:description" content="{{ description }}">
+  {% if schema %}<script type="application/ld+json">{{ schema|tojson }}</script>{% endif %}
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">{{ t.skip }}</a>
+  <header class="header"><div class="container nav-wrap">
+    <a class="brand" href="{{ url_for('home', lang=lang) }}"><span class="brand-mark" aria-hidden="true">/</span> BinReid</a>
+    <nav id="navigation" class="nav-links" aria-label="{{ t.nav.menu }}">
+      {% for key in ['projects','services','about','contact'] %}<a href="{{ url_for('home', lang=lang) }}#{{ key }}">{{ t.nav[key] }}</a>{% endfor %}
+    </nav>
+    <div class="nav-controls"><div class="lang-switch" aria-label="{{ t.language_label }}">
+      {% if lang == 'ru' %}<span aria-current="true">RU</span><a href="{{ language_url }}" lang="en" hreflang="en">EN</a>{% else %}<a href="{{ language_url }}" lang="ru" hreflang="ru">RU</a><span aria-current="true">EN</span>{% endif %}
+    </div><button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" aria-label="{{ t.nav.menu }}"><span></span><span></span></button></div>
+  </div></header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="{{ url_for('home', lang=lang) }}">BinReid</a><p>{{ t.footer }}</p><div class="footer-links"><a href="{{ url_for('notes_index', lang=lang) }}">{{ t.notes.title }}</a><a href="{{ site.github }}" rel="noopener noreferrer">GitHub</a><a href="#top">{{ t.top }} ↑</a></div></div></footer>
+</body>
+</html>

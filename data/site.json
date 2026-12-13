@@ -1,0 +1,50 @@
+{
+  "name": "BinReid",
+  "github": "https://github.com/BinReid",
+  "telegram": "",
+  "projects": [
+    {
+      "slug": "kosmos-rus",
+      "name": "Космос.Rus",
+      "url": "https://github.com/BinReid/kosmos.rus",
+      "tags": [
+        "Python",
+        "Flask",
+        "SQLAlchemy",
+        "GigaChat"
+      ]
+    },
+    {
+      "slug": "squid-game",
+      "name": "Squid Game",
+      "url": "https://github.com/Waldemar-Foma/squid_game",
+      "tags": [
+        "Python",
+        "Pygame"
+      ]
+    },
+    {
+      "slug": "iskra",
+      "name": "Iskra",
+      "url": "https://github.com/Waldemar-Foma/iskra",
+      "tags": [
+        "AI",
+        "LLM"
+      ]
+    }
+  ],
+  "stack": [
+    "Python",
+    "Flask",
+    "Telegram Bot API",
+    "Telegram Mini Apps",
+    "HTML / CSS",
+    "JavaScript",
+    "SQL / SQLite",
+    "Git / GitHub",
+    "Ubuntu / Linux",
+    "SSH",
+    "Docker / Compose"
+  ],
+  "site_url": ""
+}

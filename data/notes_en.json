@@ -1,0 +1,106 @@
+[
+  {
+    "slug": "telegram-bot-or-mini-app",
+    "category": "Telegram",
+    "title": "Telegram bot or Mini App: which fits a small business?",
+    "summary": "A bot works well for short chat flows; a Mini App is useful for catalogs, loyalty cards and complex forms. Choose an interface without overbuilding the first version.",
+    "sections": [
+      {
+        "heading": "When a bot is enough",
+        "paragraphs": [
+          "If customers need to select a service, send a request or receive a notification, a chat with buttons is often enough. A small coffee shop could start with a menu and order form: the bot asks questions, validates input and forwards the request to staff. Test whether customers can complete that flow before adding extra features."
+        ]
+      },
+      {
+        "heading": "When a Mini App makes sense",
+        "paragraphs": [
+          "A Mini App opens a web interface inside Telegram. It helps when users need to compare products, view loyalty points, pick a date on a calendar or navigate an interactive map. A digital loyalty card, for example, can display discounts while the server separately checks eligibility.",
+          "The bot and Mini App can work together: the bot handles notifications and the app provides the visual interface. There is no need to build every screen at once."
+        ]
+      },
+      {
+        "heading": "What to prepare before development",
+        "paragraphs": [
+          "Start with a single user action rather than a technology list. Describe the journey from opening the chat to getting the desired result."
+        ],
+        "bullets": [
+          "What information does the customer enter, and what does staff need?",
+          "Does the flow require a profile, a catalog or just buttons?",
+          "Who updates the information, and what happens when something fails?",
+          "Which data actually needs to be stored?"
+        ]
+      },
+      {
+        "heading": "Checks before launch",
+        "paragraphs": [
+          "Keep the bot token on the server. For a custom Mini App backend, validate Telegram.WebApp.initData as described in the official documentation; do not trust initDataUnsafe. Verify discounts and permissions on the server rather than only in the interface.",
+          "Start with a bot if the flow fits a few clear steps. Consider a Mini App if customers must navigate a large set of information."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Telegram Bot API",
+        "url": "https://core.telegram.org/bots/api"
+      },
+      {
+        "title": "Telegram Mini Apps",
+        "url": "https://core.telegram.org/bots/webapps"
+      }
+    ]
+  },
+  {
+    "slug": "flask-deployment-checklist",
+    "category": "Python / DevOps",
+    "title": "A checklist for deploying a Flask application",
+    "summary": "Prepare a small Flask website for production: dependencies, Gunicorn, a reverse proxy, HTTPS, logs and backups.",
+    "sections": [
+      {
+        "heading": "From local development to a public website",
+        "paragraphs": [
+          "Running python app.py is useful during development, but the built-in Flask server is not intended for public production use. On Linux, Gunicorn is one WSGI server option. First verify that the application starts in a clean environment using the dependencies listed in requirements.txt."
+        ]
+      },
+      {
+        "heading": "How requests reach the application",
+        "paragraphs": [
+          "A common setup for a small project is a browser connecting to Nginx over HTTPS, Nginx forwarding requests to Gunicorn, and Gunicorn calling Flask. The application port need not be exposed publicly: it can be bound to a local interface or private container network.",
+          "Docker packages an application with its dependencies, but it does not replace HTTPS configuration, updates or backups. Store data that must survive container recreation separately."
+        ]
+      },
+      {
+        "heading": "Checks before publishing",
+        "paragraphs": [
+          "Run a few checks manually for a small website, and repeat them after updates."
+        ],
+        "bullets": [
+          "Disable debug mode and supply secrets through the environment rather than Git.",
+          "Check the domain, HTTPS and the HTTP-to-HTTPS redirect.",
+          "Open the homepage and key routes on both a phone and a computer.",
+          "Make sure logs are accessible and health checks return the expected status.",
+          "If a database is used, test restoring a backup."
+        ]
+      },
+      {
+        "heading": "After launch",
+        "paragraphs": [
+          "Monitor logs and availability, update dependencies and document a rollback procedure. Automate deployment once the manual process is understood. For a site without a database, start with a reproducible build and smoke tests for key pages."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Flask: Deploying to Production",
+        "url": "https://flask.palletsprojects.com/en/stable/deploying/"
+      },
+      {
+        "title": "Gunicorn: Deploying",
+        "url": "https://docs.gunicorn.org/en/stable/deploy.html"
+      },
+      {
+        "title": "Docker: Persisting container data",
+        "url": "https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/"
+      }
+    ]
+  }
+]

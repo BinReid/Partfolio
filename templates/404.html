@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block content %}<section class="container reading detail error-page"><p class="kicker">404</p><h1>{{ t.notfound.title }}</h1><p class="lead">{{ t.notfound.text }}</p><div class="actions"><a class="button primary" href="{{ url_for('home', lang=lang) }}">{{ t.notfound.home }}</a></div></section>{% endblock %}

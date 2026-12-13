@@ -1,0 +1,140 @@
+{
+  "title": "BinReid — Python developer: websites, Telegram bots & Mini Apps",
+  "description": "BinReid’s Python developer portfolio: Telegram bots, Mini Apps, web applications and deployment. Explore projects, source code and technical notes.",
+  "skip": "Skip to content",
+  "nav": {
+    "projects": "Projects",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "menu": "Menu"
+  },
+  "hero": {
+    "eyebrow": "BinReid / Python developer",
+    "hello": "Hi, I'm",
+    "headline": "Python and Telegram development",
+    "text": "I build websites, Telegram bots, Mini Apps and small applications. I work on backends and study DevOps.",
+    "cta": "Projects",
+    "secondary": "GitHub",
+    "visual": "PROJECTS • CODE • INFRASTRUCTURE"
+  },
+  "work": {
+    "index": "01 / PORTFOLIO",
+    "title": "Projects",
+    "text": "A few projects and experiments from GitHub.",
+    "details": "View project",
+    "source": "Source code",
+    "back": "All projects",
+    "features": "Project features",
+    "role": "My contribution",
+    "stack": "Technologies",
+    "illustration": "Concept illustration · not a project screenshot",
+    "overview": "About the project",
+    "status": "See the repository for source code. Current live availability has not been verified."
+  },
+  "projects": {
+    "kosmos-rus": {
+      "type": "Team project / Web",
+      "description": "An educational space exploration portal with news, quizzes and AI integration.",
+      "overview": "Kosmos.Rus brings together educational content, interactive quizzes and gamification. It integrates GigaChat for summarizing news articles.",
+      "role": "I developed the backend and deployed the website, including its AI integration. The interface was built by another developer. I used AI assistance while editing the code myself and understanding how it worked.",
+      "features": [
+        "News section and AI-powered text summarization",
+        "Quizzes, progress tracking and achievements",
+        "User dashboard and admin panel"
+      ],
+      "seo_title": "educational Flask web portal"
+    },
+    "squid-game": {
+      "type": "Game project / Desktop",
+      "description": "A small Pygame title with several mini-games inspired by the Squid Game series.",
+      "overview": "A small Python desktop game inspired by the series, combining several mini-games.",
+      "role": "A project from my GitHub collection. My exact individual contribution is still to be clarified.",
+      "features": [
+        "Several mini-games inspired by the series",
+        "Pygame interface"
+      ],
+      "seo_title": "Pygame mini-games"
+    },
+    "iskra": {
+      "type": "Experiment / AI",
+      "description": "A digital world simulator in which AI agents interact with one another.",
+      "overview": "An experiment in AI agent interaction, focused on observing conversations between models.",
+      "role": "A project from my GitHub collection. My exact individual contribution is still to be clarified.",
+      "features": [
+        "Simulation of conversations between AI agents"
+      ],
+      "seo_title": "AI agent conversation simulation"
+    }
+  },
+  "services": {
+    "index": "02 / SERVICES",
+    "title": "What I can build",
+    "text": "Example tasks. Feasibility depends on scope and requirements.",
+    "items": [
+      {
+        "icon": "bot",
+        "title": "Telegram bots",
+        "text": "Menus, requests, notifications and simple communication automation."
+      },
+      {
+        "icon": "phone",
+        "title": "Mini Apps",
+        "text": "Catalogs, interactive services and loyalty programs inside Telegram."
+      },
+      {
+        "icon": "web",
+        "title": "Websites & web apps",
+        "text": "Landing pages, portfolio sites, catalogs and small web services."
+      },
+      {
+        "icon": "desktop",
+        "title": "Desktop applications",
+        "text": "Small task-specific tools and interface prototypes."
+      },
+      {
+        "icon": "code",
+        "title": "Python automation",
+        "text": "Data processing, collecting permitted data and repetitive tasks."
+      },
+      {
+        "icon": "server",
+        "title": "Deployment",
+        "text": "Publishing existing apps and websites; practicing Docker and Linux."
+      }
+    ]
+  },
+  "about": {
+    "index": "03 / ABOUT",
+    "title": "About me",
+    "text": "I started with robotics before moving into programming. My favorite part is still the moment the code finally works. These days I work with Python and the web and study DevOps.",
+    "stack": "Tools",
+    "stack_note": "Based on my current self-assessment.",
+    "learning": "Learning",
+    "learning_text": "Linux / Docker / DevOps",
+    "primary": "Comfortable with",
+    "working": "Working knowledge"
+  },
+  "contact": {
+    "index": "04 / CONTACT",
+    "title": "Contact",
+    "text": "You can find my code and repositories on GitHub.",
+    "github": "GitHub profile",
+    "telegram": "Message on Telegram",
+    "note": "A direct contact link has not been added yet."
+  },
+  "footer": "Personal developer portfolio",
+  "top": "Back to top",
+  "notfound": {
+    "title": "Page not found",
+    "text": "Check the address or go back to the home page.",
+    "home": "Go home"
+  },
+  "language_label": "Site language",
+  "notes": {
+    "title": "Technical notes",
+    "seo_title": "Technical notes on Telegram and Flask | BinReid",
+    "description": "Short reference guides on Telegram bots, Mini Apps and deploying Flask applications.",
+    "sources": "Documentation"
+  }
+}
